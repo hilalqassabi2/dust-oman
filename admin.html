@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة المشرف | رصد الغبار</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+.admin{max-width:980px;margin-inline:auto;padding:28px 20px 70px;display:flex;flex-direction:column;gap:18px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:720px){.form{grid-template-columns:1fr}}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.full{grid-column:1/-1}
+.f label{font-weight:600}
+.f input,.f select,.f textarea{font:500 16px var(--font);padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:46px}
+.f textarea{min-height:110px;line-height:1.7}
+.f textarea.code{font-family:ui-monospace,Consolas,monospace;font-size:13px;min-height:260px;direction:ltr;text-align:left}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.msg{padding:10px 14px;border-radius:10px;display:none}
+.msg.ok{display:block;background:#DCEFE3;color:#1D5535}
+.msg.err{display:block;background:#F6D9D6;color:#7A1A14}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.kpi b{display:block;font:700 24px var(--display)}
+.locked{opacity:.45;pointer-events:none}
+.check{display:flex;gap:8px;align-items:center;min-height:44px}
+.check input{width:22px;height:22px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#121B29"/><path d="M8 24c5-4 9 2 14-2s8-1 10 1" stroke="#C8893F" stroke-width="3" fill="none" stroke-linecap="round"/></svg>لوحة المشرف</a>
+  <nav class="nav"><a href="index.html">عرض الموقع</a><a href="game.html">اللعبة</a></nav>
+</div></header>
+
+<main class="admin">
+  <h1 style="font-size:clamp(26px,3.4vw,34px)">لوحة المشرف</h1>
+
+  <section class="panel" style="padding:22px">
+    <h2 style="font-size:22px">حالة البيانات</h2>
+    <div class="kpis" style="margin-top:12px">
+      <div class="panel kpi"><span class="muted small">آخر تحديث تلقائي</span><b id="k-upd" class="ltr">--</b></div>
+      <div class="panel kpi"><span class="muted small">أيام مسجلة في الأرشيف</span><b id="k-days">--</b></div>
+      <div class="panel kpi"><span class="muted small">عدد المدن</span><b id="k-cities">--</b></div>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <a class="btn ghost" href="data/history.csv" download>تحميل الأرشيف (CSV)</a>
+      <a class="btn ghost" href="data/latest.json" target="_blank" rel="noopener">عرض آخر نسخة (JSON)</a>
+    </div>
+  </section>
+
+  <section class="panel" style="padding:22px">
+    <h2 style="font-size:22px">الدخول بحساب GitHub</h2>
+    <p class="muted small" style="margin-top:6px">يحفظ التعديلات مباشرة في المستودع. استخدم رمز وصول دقيق الصلاحيات (Fine-grained token) خاص بهذا المستودع فقط، بصلاحية Contents للقراءة والكتابة، وActions للقراءة والكتابة. يبقى الرمز في هذه الجلسة فقط ولا يُحفظ في الموقع.</p>
+    <div class="form" style="margin-top:14px">
+      <div class="f"><label for="owner">اسم المستخدم أو المنظمة</label><input id="owner" dir="ltr" autocomplete="off"></div>
+      <div class="f"><label for="repo">اسم المستودع</label><input id="repo" dir="ltr" autocomplete="off"></div>
+      <div class="f"><label for="branch">الفرع</label><input id="branch" dir="ltr" value="main"></div>
+      <div class="f"><label for="token">رمز الوصول</label><input id="token" type="password" dir="ltr" autocomplete="off"></div>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn" id="connect" type="button">اتصال وتحميل الإعدادات</button>
+      <button class="btn ghost" id="logout" type="button">تسجيل الخروج</button>
+    </div>
+    <div class="msg" id="m-auth" role="status" style="margin-top:12px"></div>
+  </section>
+
+  <div id="editor" class="locked" style="display:flex;flex-direction:column;gap:18px">
+    <section class="panel" style="padding:22px">
+      <h2 style="font-size:22px">إعدادات الصفحة الرئيسية</h2>
+      <div class="form" style="margin-top:14px">
+        <div class="f full check"><input type="checkbox" id="a-show"><label for="a-show">إظهار شريط الإعلان</label></div>
+        <div class="f"><label for="a-level">نوع الإعلان</label><select id="a-level"><option value="info">معلومة</option><option value="warn">تنبيه</option><option value="alert">تحذير</option></select></div>
+        <div class="f"><label for="def-city">المدينة الافتراضية</label><select id="def-city"></select></div>
+        <div class="f full"><label for="a-text">نص الإعلان</label><textarea id="a-text"></textarea></div>
+        <div class="f full"><label for="s-url">رابط الاستبيان</label><input id="s-url" dir="ltr" placeholder="https://forms.gle/..."></div>
+        <div class="f full"><label for="s-text">وصف الاستبيان</label><input id="s-text"></div>
+        <div class="f full"><label for="tips">نصائح إضافية (نصيحة في كل سطر)</label><textarea id="tips"></textarea></div>
+        <div class="f full"><label for="site-url">رابط الموقع المستخدم في رمز QR</label><input id="site-url" dir="ltr" placeholder="https://USERNAME.github.io/REPO/"></div>
+      </div>
+      <div class="row" style="margin-top:14px"><button class="btn" id="save-cfg" type="button">حفظ الإعدادات</button></div>
+      <div class="msg" id="m-cfg" role="status" style="margin-top:12px"></div>
+    </section>
+
+    <section class="panel" style="padding:22px">
+      <h2 style="font-size:22px">أسئلة اللعبة</h2>
+      <p class="muted small" style="margin-top:6px">كل سؤال: q نص السؤال، a أربع إجابات، c رقم الإجابة الصحيحة يبدأ من 0، why الشرح.</p>
+      <div class="f full" style="margin-top:10px"><label for="qjson">ملف الأسئلة</label><textarea id="qjson" class="code" spellcheck="false"></textarea></div>
+      <div class="row" style="margin-top:14px"><button class="btn" id="save-q" type="button">حفظ الأسئلة</button></div>
+      <div class="msg" id="m-q" role="status" style="margin-top:12px"></div>
+    </section>
+
+    <section class="panel" style="padding:22px">
+      <h2 style="font-size:22px">تحديث البيانات الآن</h2>
+      <p class="muted small" style="margin-top:6px">يتحدث الموقع تلقائياً كل يوم الساعة 7 صباحاً بتوقيت عُمان. استخدم هذا الزر لتشغيل التحديث فوراً.</p>
+      <div class="row" style="margin-top:14px"><button class="btn" id="run" type="button">تشغيل التحديث</button></div>
+      <div class="msg" id="m-run" role="status" style="margin-top:12px"></div>
+    </section>
+  </div>
+
+  <section class="panel" style="padding:22px">
+    <h2 style="font-size:22px">صانع رمز QR</h2>
+    <div class="qr-box" style="margin-top:14px">
+      <div class="qr" id="qr" role="img" aria-label="رمز QR"></div>
+      <div style="display:flex;flex-direction:column;gap:10px;flex:1;min-width:240px">
+        <div class="f"><label for="qr-url">الرابط</label><input id="qr-url" dir="ltr"></div>
+        <div class="row"><button class="btn ghost" id="qr-make" type="button">إنشاء</button><button class="btn" id="qr-dl" type="button">تحميل</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="assets/js/qrcode.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

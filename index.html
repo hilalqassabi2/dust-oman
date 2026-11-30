@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رصد الغبار | الغبار في عُمان والخليج يومياً</title>
+<meta name="description" content="قراءات يومية للغبار وجودة الهواء في مدن عُمان وعواصم الخليج، مع نصائح للحماية، وبيانات ناسا، ولعبة تحدي العاصفة الترابية.">
+<meta property="og:title" content="رصد الغبار في عُمان والخليج">
+<meta property="og:description" content="قراءة اليوم للغبار في مدينتك، ونصائح للحماية، ولعبة تحدي العاصفة.">
+<meta property="og:image" content="assets/media/dust-video-poster.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#121B29">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#121B29"/><path d="M8 24c5-4 9 2 14-2s8-1 10 1" stroke="#C8893F" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M10 17c4-3 7 1 11-1s6-1 8 0" stroke="#E6D6BA" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+      رصد الغبار
+    </a>
+    <nav class="nav" aria-label="القائمة الرئيسية">
+      <a href="#today">اليوم</a>
+      <a href="#cities">المدن</a>
+      <a href="#nasa">بيانات ناسا</a>
+      <a href="#tips">النصائح</a>
+      <a href="#media">الوسائط</a>
+      <a href="game.html">اللعبة</a>
+    </nav>
+  </div>
+</header>
+
+<div id="banner" class="banner" role="status"><div class="wrap" id="banner-text"></div></div>
+
+<main>
+  <section class="hero" id="today">
+    <div class="wrap">
+      <h1 class="sr-title" style="font-size:clamp(22px,2.6vw,30px);margin-bottom:14px">الغبار في عُمان والخليج اليوم</h1>
+      <div class="chips" id="chips" role="group" aria-label="اختر المدينة"></div>
+
+      <div class="glass" id="glass">
+        <div class="hero-grid">
+          <div class="reading">
+            <div class="city" id="h-city">مسقط</div>
+            <span class="level-pill" id="h-level">...</span>
+            <div class="big"><span id="h-pm10">--</span><small>µg/m³</small></div>
+            <div class="unit-line">تركيز الجسيمات العالقة PM10 الآن</div>
+            <div class="gauge" aria-hidden="true">
+              <div class="gauge-bar"><span class="gauge-dot" id="h-dot"></span></div>
+              <div class="gauge-labels"><span>جيد</span><span>متوسط</span><span>حساسون</span><span>غير صحي</span><span>خطِر</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="stats">
+              <div class="stat"><b id="h-dust">--</b><span>غبار (µg/m³)</span></div>
+              <div class="stat"><b id="h-aod">--</b><span>العمق البصري للهباء</span></div>
+              <div class="stat"><b id="h-aqi">--</b><span>مؤشر جودة الهواء</span></div>
+              <div class="stat"><b id="h-temp">--</b><span>الحرارة (°م)</span></div>
+              <div class="stat"><b id="h-wind">--</b><span>الرياح (كم/س)</span></div>
+              <div class="stat"><b id="h-rh">--</b><span>الرطوبة (٪)</span></div>
+            </div>
+            <p class="advice" id="h-tip">جارٍ تحميل قراءة اليوم...</p>
+          </div>
+        </div>
+        <div class="meta">
+          <span class="src-badge" id="h-mode">جارٍ التحميل</span>
+          <span>آخر تحديث: <span id="h-time" class="ltr">--</span></span>
+          <span>المصدر: خدمة كوبرنيكوس لمراقبة الغلاف الجوي عبر Open-Meteo</span>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:18px">
+        <h3>توقعات الغبار للأيام الثلاثة القادمة — <span id="f-city">مسقط</span></h3>
+        <div class="chart-wrap" id="forecast"></div>
+        <div class="chart-legend">
+          <span><i class="sw" style="background:#9A4F12"></i>PM10 (µg/m³)</span>
+          <span><i class="sw" style="background:#1F6F78"></i>غبار (µg/m³)</span>
+          <span><i class="sw" style="background:#E6D6BA;height:10px"></i>نطاق «جيد» حتى 54</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cities" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">خريطة اليوم</span>
+        <h2>قراءة كل مدينة الآن</h2>
+        <p class="muted">اضغط على أي مدينة لعرض تفاصيلها في الأعلى. الألوان حسب مؤشر جودة الهواء الأمريكي للجسيمات PM10.</p>
+      </div>
+      <div class="grid-title">مدن سلطنة عُمان</div>
+      <div class="city-grid" id="grid-oman"></div>
+      <div class="grid-title">عواصم دول الخليج</div>
+      <div class="city-grid" id="grid-gulf"></div>
+    </div>
+  </section>
+
+  <section id="nasa" style="background:var(--paper);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">بيانات ناسا</span>
+        <h2>مسقط في آخر ٤٥ يوماً</h2>
+        <p class="muted">قراءات يومية من مشروع NASA POWER. تصل بيانات ناسا بتأخير بضعة أيام، لذلك آخر يوم معروض هو آخر يوم متاح.</p>
+      </div>
+      <div class="spark-grid" id="sparks"></div>
+
+      <div class="sec-head" style="margin-top:48px">
+        <span class="eyebrow">ربع قرن من البيانات</span>
+        <h2>أين يتركز الغبار ومتى؟</h2>
+        <p class="muted">متوسطات ناسا للفترة ٢٠٠١–٢٠٢٥ للعمق البصري للهباء الجوي، وهو مقياس لكمية الغبار والجسيمات في عمود الهواء.</p>
+      </div>
+      <div class="two">
+        <div class="panel">
+          <h3>المتوسط السنوي في عواصم الخليج</h3>
+          <div class="bars" id="clim-bars" style="margin-top:14px"></div>
+        </div>
+        <div class="panel">
+          <h3>موسم الغبار في مسقط شهراً بشهر</h3>
+          <div class="months" id="clim-months"></div>
+          <p class="small muted" style="margin-top:8px">الذروة في يوليو (0.77)، أي نحو ثلاثة أضعاف الشتاء.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tips">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">احمِ نفسك</span>
+        <h2>نصائح قبل العاصفة وأثناءها وبعدها</h2>
+      </div>
+      <div class="tips">
+        <div class="panel"><h3>قبل العاصفة</h3><ul>
+          <li>تابع التحذيرات الرسمية من الأرصاد العمانية وهذه الصفحة.</li>
+          <li>جهّز كمامات مناسبة للغبار الناعم وأدوية الربو إن وُجدت.</li>
+          <li>أغلق النوافذ وأحكم إغلاق الأبواب.</li>
+        </ul></div>
+        <div class="panel"><h3>أثناء العاصفة</h3><ul>
+          <li>ابقَ في الداخل قدر الإمكان، خاصة الأطفال وكبار السن.</li>
+          <li>إن اضطررت للقيادة: خفف السرعة وشغّل الأضواء، وتوقف بأمان إذا انعدمت الرؤية.</li>
+          <li>اشرب الماء بانتظام واغسل عينيك بالماء النظيف عند التهيج.</li>
+        </ul></div>
+        <div class="panel"><h3>بعد العاصفة</h3><ul>
+          <li>نظّف الأسطح بقطعة قماش مبللة بدل النفض الجاف.</li>
+          <li>نظّف أو بدّل فلاتر المكيفات.</li>
+          <li>راجع الطبيب إن استمر ضيق التنفس أو السعال.</li>
+        </ul></div>
+      </div>
+      <div id="extra-tips"></div>
+      <h3 style="margin-top:32px">مستويات جودة الهواء ومعناها</h3>
+      <div class="levels" id="levels"></div>
+    </div>
+  </section>
+
+  <section id="media" style="background:var(--paper);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">من إنتاج المشروع</span>
+        <h2>الإنفوجرافيك والفيديو</h2>
+      </div>
+      <div class="media">
+        <a class="info-thumb" href="assets/media/infographic.jpg" target="_blank" rel="noopener">
+          <img src="assets/media/infographic.jpg" width="1080" height="2819" loading="lazy" alt="إنفوجرافيك الغبار والمناخ في دول الخليج من بيانات ناسا: ترتيب العواصم حسب الغبار، وموسم الغبار في مسقط، وبطاقة مناخ لكل عاصمة">
+        </a>
+        <div>
+          <video controls preload="none" poster="assets/media/dust-video-poster.jpg" width="720" height="1280">
+            <source src="assets/media/dust-video.mp4" type="video/mp4">
+            متصفحك لا يدعم عرض الفيديو.
+          </video>
+          <p class="small muted" style="margin-top:8px">فيديو «الكتابة على زجاج مغبر» يلخص أهم أرقام ناسا عن الغبار في الخليج.</p>
+          <p style="margin-top:12px"><a class="btn ghost" href="assets/media/infographic.jpg" download>تحميل الإنفوجرافيك</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="wrap cta">
+      <div class="panel game">
+        <span class="eyebrow" style="color:#F0C38E">لعبة</span>
+        <h2>تحدي العاصفة الترابية</h2>
+        <p>عشرة أسئلة سريعة. كل إجابة صحيحة تمسح الغبار عن الزجاج، وكل خطأ يزيده. هل تنظف الزجاج بالكامل؟</p>
+        <a class="btn" href="game.html">ابدأ التحدي</a>
+      </div>
+      <div class="panel">
+        <span class="eyebrow">شارك برأيك</span>
+        <h2>استبيان طلبة الجامعة</h2>
+        <p id="survey-text">ساعدنا في قياس وعي الطلبة بالعواصف الترابية. يستغرق الاستبيان ٥–٧ دقائق.</p>
+        <a class="btn" id="survey-btn" href="#" target="_blank" rel="noopener">افتح الاستبيان</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="qr-section" style="padding-top:0">
+    <div class="wrap">
+      <div class="panel qr-box">
+        <div class="qr" id="qr" role="img" aria-label="رمز QR لفتح الموقع"></div>
+        <div style="display:flex;flex-direction:column;gap:10px;max-width:520px">
+          <h2>امسح الرمز لفتح الصفحة</h2>
+          <p class="muted">اطبعه على البوسترات في الجامعة ليصل الطلبة إلى قراءة اليوم مباشرة.</p>
+          <p class="small ltr" id="qr-url"></p>
+          <p><button class="btn ghost" id="qr-dl" type="button">تحميل رمز QR</button></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;flex-direction:column;gap:14px">
+    <strong style="color:#F2EBDD;font-family:var(--display);font-size:18px">مشروع مراقبة العواصف الترابية في عُمان — مشروع تخرج، جامعة التقنية والعلوم التطبيقية</strong>
+    <div>
+      <div>المصادر:</div>
+      <ol>
+        <li>بيانات الغبار والجسيمات اليومية: خدمة كوبرنيكوس لمراقبة الغلاف الجوي <a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noopener">عبر واجهة Open-Meteo</a>.</li>
+        <li>الحرارة والرياح والرطوبة: <a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener">واجهة Open-Meteo للطقس</a>.</li>
+        <li>البيانات اليومية والمتوسطات المناخية ٢٠٠١–٢٠٢٥: <a href="https://power.larc.nasa.gov" target="_blank" rel="noopener">مشروع NASA POWER</a> (نموذج MERRA-2).</li>
+        <li>تصنيف مستويات جودة الهواء: <a href="https://www.airnow.gov/aqi/aqi-basics/" target="_blank" rel="noopener">مؤشر جودة الهواء الأمريكي AirNow</a>.</li>
+        <li>معلومات صحية: <a href="https://www.who.int/news-room/fact-sheets/detail/sand-and-dust-storms" target="_blank" rel="noopener">منظمة الصحة العالمية</a> و<a href="https://wmo.int/news/media-centre/wmo-highlights-hotspots-health-hazards-and-economic-cost-of-sand-and-dust-storms" target="_blank" rel="noopener">المنظمة العالمية للأرصاد الجوية</a>.</li>
+      </ol>
+    </div>
+    <p class="small">القراءات تقديرات من نماذج حاسوبية وليست قياسات محطات أرضية. للتحذيرات الرسمية تابع الأرصاد الجوية العمانية. — <a href="admin.html">لوحة المشرف</a></p>
+  </div>
+</footer>
+
+<script src="assets/js/qrcode.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحدي العاصفة الترابية | رصد الغبار</title>
+<meta name="description" content="لعبة أسئلة سريعة عن الغبار في عُمان والخليج: كل إجابة صحيحة تمسح الغبار عن الزجاج.">
+<meta property="og:title" content="تحدي العاصفة الترابية">
+<meta property="og:description" content="هل تستطيع تنظيف الزجاج بالكامل؟ عشرة أسئلة عن الغبار في الخليج.">
+<meta name="theme-color" content="#121B29">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+.game-wrap{max-width:760px;margin-inline:auto;padding:28px 20px 60px;display:flex;flex-direction:column;gap:18px}
+.window{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/7;background:#1d3550;border:6px solid #2A3A4F}
+.window svg{width:100%;height:100%}
+.window .dust{position:absolute;inset:0;pointer-events:none;transition:opacity .6s;background:
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/><feColorMatrix values='0 0 0 0 .80  0 0 0 0 .68  0 0 0 0 .50  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),#C9AE84}
+.window .clean{position:absolute;inset-block-end:12px;inset-inline-start:14px;background:rgba(18,27,41,.8);color:#F2EBDD;padding:4px 12px;border-radius:999px;font-size:14px}
+.hud{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:700}
+.hud span b{font-family:var(--display);font-size:22px}
+.timer{height:10px;background:var(--dune);border-radius:999px;overflow:hidden}
+.timer i{display:block;height:100%;width:100%;background:var(--ochre);margin-inline-start:0;transition:width .25s linear}
+.qcard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px}
+.qcard h2{font-size:clamp(20px,2.6vw,26px);margin-bottom:16px}
+.answers{display:grid;gap:10px}
+.answer{text-align:start;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 16px;font:500 17px var(--font);color:var(--ink);cursor:pointer;min-height:52px}
+.answer:hover:not([disabled]){border-color:var(--ink)}
+.answer.right{background:#DCEFE3;border-color:var(--good)}
+.answer.wrong{background:#F6D9D6;border-color:var(--bad)}
+.why{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--sand)}
+.center{text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
+.field{display:flex;flex-direction:column;gap:6px;width:100%;max-width:340px;text-align:start}
+.field input{font:500 17px var(--font);padding:10px 14px;border-radius:10px;border:2px solid var(--line);min-height:48px}
+.board{width:100%;border-collapse:collapse;margin-top:6px}
+.board td,.board th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start}
+.final-score{font:700 64px/1 var(--display);direction:ltr}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#121B29"/><path d="M8 24c5-4 9 2 14-2s8-1 10 1" stroke="#C8893F" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M10 17c4-3 7 1 11-1s6-1 8 0" stroke="#E6D6BA" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>رصد الغبار</a>
+  <nav class="nav"><a href="index.html">الرئيسية</a><a href="index.html#tips">النصائح</a></nav>
+</div></header>
+
+<main class="game-wrap">
+  <h1 style="font-size:clamp(26px,3.4vw,36px)">تحدي العاصفة الترابية</h1>
+
+  <div class="window" aria-hidden="true">
+    <svg viewBox="0 0 800 350" preserveAspectRatio="xMidYMid slice">
+      <rect width="800" height="350" fill="#7FB3D5"/>
+      <circle cx="610" cy="90" r="40" fill="#FFE2A8"/>
+      <path d="M0 220 L90 140 L160 190 L250 110 L340 200 L420 150 L520 210 L610 130 L700 190 L800 150 L800 350 L0 350Z" fill="#8C6A4F"/>
+      <path d="M0 250 L120 200 L220 240 L330 190 L460 245 L580 205 L700 240 L800 215 L800 350 L0 350Z" fill="#6E5240"/>
+      <rect x="0" y="270" width="800" height="80" fill="#2F7F86"/>
+      <g fill="#F4ECDF"><rect x="140" y="230" width="40" height="40"/><rect x="190" y="215" width="26" height="55"/><path d="M230 270v-38a16 16 0 0 1 32 0v38z"/><rect x="520" y="225" width="50" height="45"/><rect x="580" y="240" width="30" height="30"/></g>
+    </svg>
+    <div class="dust" id="dust" style="opacity:.85"></div>
+    <span class="clean" id="clean">الزجاج نظيف بنسبة 15٪</span>
+  </div>
+
+  <!-- start -->
+  <section id="start" class="qcard center">
+    <p>أجب عن ١٠ أسئلة عن الغبار في عُمان والخليج. لكل سؤال ١٥ ثانية. الإجابة الصحيحة تمسح الغبار عن الزجاج، والخطأ يزيده، والإجابات المتتالية تضاعف نقاطك.</p>
+    <div class="field"><label for="pname">اسمك (يظهر في لوحة الأبطال على جهازك)</label><input id="pname" maxlength="24" autocomplete="nickname"></div>
+    <button class="btn" id="go" type="button">ابدأ</button>
+    <div style="width:100%" id="board-wrap"></div>
+  </section>
+
+  <!-- play -->
+  <section id="play" class="hidden" style="display:flex;flex-direction:column;gap:12px">
+    <div class="hud"><span>السؤال <b id="qn">1</b> من 10</span><span>النقاط <b id="score" class="ltr">0</b></span><span>السلسلة <b id="streak">0</b></span></div>
+    <div class="timer" aria-hidden="true"><i id="bar"></i></div>
+    <div class="qcard">
+      <h2 id="q"></h2>
+      <div class="answers" id="answers"></div>
+      <div class="why hidden" id="why" role="status"></div>
+      <div style="margin-top:14px" class="hidden" id="next-wrap"><button class="btn" id="next" type="button">التالي</button></div>
+    </div>
+  </section>
+
+  <!-- end -->
+  <section id="end" class="qcard center hidden">
+    <h2 id="title">انتهى التحدي</h2>
+    <div class="final-score" id="final">0</div>
+    <p id="summary"></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+      <button class="btn" id="again" type="button">العب مرة أخرى</button>
+      <button class="btn ghost" id="share" type="button">شارك النتيجة</button>
+      <a class="btn ghost" href="index.html#join">شارك في الاستبيان</a>
+    </div>
+    <div style="width:100%" id="board-end"></div>
+  </section>
+</main>
+<script src="assets/js/game.js"></script>
+</body>
+</html>

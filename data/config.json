@@ -1,0 +1,12 @@
+{
+  "announcement": {
+    "show": true,
+    "level": "info",
+    "text": "مرحباً بكم في موقع مشروع مراقبة العواصف الترابية في عُمان. جرّبوا لعبة تحدي العاصفة وشاركوا في الاستبيان."
+  },
+  "surveyUrl": "",
+  "surveyText": "ساعدنا في قياس وعي الطلبة بالعواصف الترابية. يستغرق الاستبيان ٥–٧ دقائق.",
+  "extraTips": [],
+  "defaultCity": "muscat",
+  "siteUrl": "https://hilalqassabi2.github.io/dust-oman/"
+}
